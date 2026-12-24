@@ -1,0 +1,79 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Estimate Window · A sports statistics exercise</title>
+  <link rel="stylesheet" href="style.css">
+  <script src="score.js" defer></script>
+</head>
+<body>
+  <main>
+    <header>
+      <div class="kicker"><span>Applied arithmetic</span><span>Sports statistics / 01</span></div>
+      <h1>Estimate Window</h1>
+      <p>How far can your guess stray from the answer and still earn the points you want?</p>
+    </header>
+
+    <noscript>Enable JavaScript in your browser to calculate scores offline.</noscript>
+    <section aria-labelledby="exercise">
+      <h2 id="exercise">Try a case</h2>
+      <div id="examples" class="choices">
+        <button type="button">NBA · One quarter</button>
+        <button type="button">NFL · One season</button>
+        <button type="button">MLB · Walks</button>
+      </div>
+      <p id="context"></p>
+      <div class="inputs">
+        <label>Correct answer <input id="target" type="text" inputmode="numeric" value="13" aria-describedby="limits"></label>
+        <label>Minimum points <input id="goal" type="text" inputmode="numeric" value="90" aria-describedby="limits"></label>
+        <label>Your guess <small>optional</small><input id="guess" type="text" inputmode="numeric" value="15" aria-describedby="limits"></label>
+      </div>
+      <p id="limits">Whole numbers only. Answer 1–1,000,000,000 · Points 0–100 · Guess 0–2,000,000,000.</p>
+      <p id="error" role="alert" hidden></p>
+    </section>
+
+    <div id="results" aria-live="polite" aria-atomic="true">
+      <div class="readout">
+        <section>
+          <h2>Qualifying guesses</h2>
+          <strong id="range"></strong>
+          <p id="count"></p>
+        </section>
+        <section>
+          <h2>Points earned</h2>
+          <strong id="score"></strong>
+          <p id="outcome"></p>
+        </section>
+      </div>
+      <section class="method">
+        <h2>Where the cut falls</h2>
+        <p id="radius"></p>
+        <p id="calculation"></p>
+        <div id="edges">
+          <table>
+            <caption>Test the upper boundary</caption>
+            <thead><tr><th scope="col">Position</th><th scope="col">Guess</th><th scope="col">Points</th></tr></thead>
+            <tbody>
+              <tr><th scope="row">Last qualifying</th><td id="last"></td><td id="lastPoints"></td></tr>
+              <tr><th scope="row">First outside</th><td id="next"></td><td id="nextPoints"></td></tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+    </div>
+
+    <details>
+      <summary>Why round the penalty up and the distance down?</summary>
+      <p>The penalty is the absolute gap as a percentage of the correct answer, rounded up. Subtract that penalty from 100 and stop at zero.</p>
+      <p>To earn at least 90 points, you can lose at most 10. A raw penalty of 10 qualifies. A penalty of 10.01 rounds up to 11 and misses the threshold.</p>
+      <p>With a target of 13, ten percent is 1.3. Only integer gaps of 0 or 1 fit. With a target of 580, the same threshold allows a gap of 58.</p>
+      <p>A minimum of zero admits every nonnegative integer because a score can never be negative. The input limits above apply only to this calculator.</p>
+    </details>
+    <footer>
+      <span>Independent practice worksheet · Works offline</span>
+      <a href="https://closesttothepin.net/" target="_blank" rel="noopener noreferrer">Play Closest to the Pin ↗</a>
+    </footer>
+  </main>
+</body>
+</html>
